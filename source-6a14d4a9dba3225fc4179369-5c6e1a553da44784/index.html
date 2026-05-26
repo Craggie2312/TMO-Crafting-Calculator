@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Crafting Calculator</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#fff;
+    color:#000;
+    padding:20px;
+}
+
+.logo-container{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#logoPreview{
+    max-width:300px;
+    max-height:150px;
+    display:block;
+    margin:auto;
+}
+
+.card {
+    background:#f3f3f3;
+    border:1px solid #000;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:12px;
+}
+
+input {
+    margin-left:10px;
+    width:80px;
+    padding:5px;
+}
+
+button {
+    background:#000;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td {
+    border:1px solid #000;
+    padding:8px;
+}
+
+th {
+    background:#000;
+    color:#fff;
+}
+
+tfoot th {
+    background:#222;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGO -->
+<div class="logo-container">
+    <img src="logo.png" alt="Logo" id="logoPreview">
+</div>
+
+<h1>Crafting Resource Calculator</h1>
+
+<div class="card">
+    <label>
+        Reinforced Steel x10
+        <input type="number" id="steelQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Reinforced Aluminum x10
+        <input type="number" id="aluminumQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Reinforced Plastic x10
+        <input type="number" id="plasticQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Basic Decrypter
+        <input type="number" id="decrypterQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Electronic Kit
+        <input type="number" id="electronicKitQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Hacking Device
+        <input type="number" id="hackingQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Bullet Casings x25
+        <input type="number" id="bulletQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        .45 ACP x300
+        <input type="number" id="acpQty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        9mm Ammo x300
+        <input type="number" id="ammo9Qty" value="0">
+    </label>
+</div>
+
+<div class="card">
+    <label>
+        Gunpowder x25
+        <input type="number" id="gunpowderQty" value="0">
+    </label>
+</div>
+
+<button onclick="calculate()">Calculate</button>
+
+<table>
+<thead>
+<tr>
+    <th>Resource</th>
+    <th>Total</th>
+</tr>
+</thead>
+
+<tbody id="results"></tbody>
+
+<tfoot>
+<tr>
+    <th>Total XP</th>
+    <th id="xpTotal">0</th>
+</tr>
+</tfoot>
+</table>
+
+<script>
+
+function calculate() {
+
+const steel = parseInt(document.getElementById('steelQty').value)||0;
+const aluminum = parseInt(document.getElementById('aluminumQty').value)||0;
+const plastic = parseInt(document.getElementById('plasticQty').value)||0;
+const decrypter = parseInt(document.getElementById('decrypterQty').value)||0;
+const electronicKit = parseInt(document.getElementById('electronicKitQty').value)||0;
+const hacking = parseInt(document.getElementById('hackingQty').value)||0;
+
+const bullet = parseInt(document.getElementById('bulletQty').value)||0;
+const acp = parseInt(document.getElementById('acpQty').value)||0;
+const ammo9 = parseInt(document.getElementById('ammo9Qty').value)||0;
+const gunpowder = parseInt(document.getElementById('gunpowderQty').value)||0;
+
+const totals = {};
+let totalXP = 0;
+
+function add(name, amount){
+    totals[name]=(totals[name]||0)+amount;
+}
+
+// Reinforced Steel
+add("Iron", steel*250);
+add("Carbon", steel*250);
+add("Copper", steel*250);
+
+// Reinforced Aluminum
+add("Iron", aluminum*200);
+add("Aluminum", aluminum*300);
+add("Carbon", aluminum*150);
+add("Copper", aluminum*500);
+
+// Reinforced Plastic
+add("Carbon", plastic*150);
+add("Plastic", plastic*300);
+add("Glass", plastic*500);
+add("Steel", plastic*200);
+
+// Basic Decrypter
+add("Copper", decrypter*220);
+add("Electronic Kit", decrypter*1);
+add("Metal Scrap", decrypter*350);
+add("Plastic", decrypter*150);
+add("Small Antenna", decrypter*12);
+add("Small Mechanical Screws", decrypter*25);
+add("Small Wiring", decrypter*25);
+
+// Electronic Kit
+add("Blueprint: Electronic Kit", electronicKit*1);
+add("Copper", electronicKit*100);
+add("Metal Scrap", electronicKit*10);
+add("Plastic", electronicKit*70);
+add("Refurbished Circuit Board", electronicKit*2);
+add("Rubber", electronicKit*50);
+add("Small Mechanical Parts", electronicKit*1);
+add("Small Mechanical Screws", electronicKit*6);
+add("Small Wiring", electronicKit*3);
+
+// Hacking Device
+add("Basic Decrypter", hacking*1);
+add("Copper", hacking*60);
+add("Plastic", hacking*200);
+add("Rubber", hacking*114);
+add("Small Antenna", hacking*4);
+add("Small Mechanical Parts", hacking*8);
+add("Small Mechanical Screws", hacking*40);
+add("Small Screen", hacking*6);
+add("Small Wiring", hacking*12);
+
+// Bullet Casings
+add("Carbon", bullet*25);
+add("Copper", bullet*100);
+add("Iron", bullet*100);
+add("Zinc", bullet*100);
+totalXP += bullet * 75;
+
+// .45 ACP
+add("Bullet Casings", acp*250);
+add("Gunpowder", acp*250);
+add("Metal Scrap", acp*100);
+totalXP += acp * 25;
+
+// 9mm Ammo
+add("Bullet Casings", ammo9*250);
+add("Gunpowder", ammo9*250);
+add("Metal Scrap", ammo9*100);
+totalXP += ammo9 * 25;
+
+// Gunpowder
+add("Carbon", gunpowder*25);
+add("Magnesium", gunpowder*50);
+add("Potassium Nitrate", gunpowder*50);
+add("Sulfur", gunpowder*50);
+totalXP += gunpowder * 75;
+
+const tbody = document.getElementById('results');
+
+tbody.innerHTML = '';
+
+for (const [name, amount] of Object.entries(totals)) {
+
+    if(amount > 0){
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${name}</td>
+            <td>${amount}</td>
+        </tr>
+        `;
+    }
+}
+
+document.getElementById('xpTotal').innerText = totalXP;
+
+}
+</script>
+
+</body>
+</html>
